@@ -32,6 +32,8 @@ Node.js 22+ e Docker Compose (ou uma instalação local do PostgreSQL).
 
 Frontend: `http://localhost:5173`. API: `http://localhost:4002/api/health`. O Vite encaminha `/api` para o backend.
 
+Para validar a API: `npm test --workspace @portfolio/api` e `npm run build`. Os testes atuais cobrem os endpoints de health/readiness com o banco mockado; mutações de projetos e tarefas ainda não foram implementadas.
+
 ## Estrutura
 
 ```text
