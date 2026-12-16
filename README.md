@@ -14,7 +14,9 @@ Aplicação full stack para organizar projetos e tarefas em quadros Kanban. O re
 
 ## Tecnologias
 
-React, TypeScript, Vite, Node.js, Express, Prisma e PostgreSQL.
+**Implementado:** React 19, TypeScript, Vite, Node.js, Express, Prisma e PostgreSQL.
+
+**Planejado para as próximas funcionalidades:** Socket.IO para eventos de colaboração; `@dnd-kit` para arrastar cartões com suporte a teclado; TanStack Query para estado remoto; Zod para contratos compartilhados; Vitest e Playwright para testes. O backend atual permanece Express; NestJS é uma alternativa para um futuro refactor se os módulos e a equipe crescerem, não uma dependência a adicionar agora.
 
 ## Requisitos
 
@@ -39,12 +41,27 @@ apps/
 compose.yaml
 ```
 
-## Próximos passos
+## Próximos passos detalhados
 
-1. Criar endpoints e persistir projetos, colunas e tarefas.
-2. Adicionar autenticação e autorização por projeto.
-3. Implementar movimentação de cartões com ordenação consistente.
-4. Adicionar testes, comentários, anexos controlados e notificações em tempo real.
+### Curto prazo
+1. Implementar endpoints REST completos para projetos, colunas e tarefas.
+2. Substituir dados locais por TanStack Query e invalidação consistente após mutações.
+3. Persistir tarefas e a posição das colunas com migrations Prisma.
+4. Implementar autenticação e autorização por projeto, incluindo owners e membros.
+5. Definir regras de ordenação que permaneçam consistentes em concorrência.
+
+### Médio prazo
+1. Adicionar arrastar e soltar com `@dnd-kit`, suporte a teclado e atualização otimista reversível.
+2. Implementar comentários, anexos controlados, responsáveis, datas e etiquetas.
+3. Integrar Socket.IO para tarefas, movimentações e presença em tempo real.
+4. Implementar convites, notificações e histórico de alterações por projeto.
+5. Separar casos de uso da API em serviços testáveis, evitando regras importantes apenas nos controllers.
+
+### Qualidade e entrega
+- Cobrir regras críticas com Vitest e componentes com React Testing Library.
+- Criar fluxos Playwright para login, quadro Kanban e colaboração entre usuários.
+- Validar payloads com Zod compartilhado entre frontend e backend.
+- Só considerar NestJS após os módulos atuais evidenciar problemas reais de escala organizacional.
 
 ## Segurança
 
